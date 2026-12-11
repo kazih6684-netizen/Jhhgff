@@ -9,11 +9,17 @@ interface Props {
 
 export const DynamicBackground: React.FC<Props> = ({ mode = 'break' }) => {
   const isLive = mode === 'started';
+  const isEnded = mode === 'ended';
+
+  const bgClass = isLive
+    ? 'bg-[#090D16]'
+    : isEnded
+      ? 'bg-[#F4F7F5]'
+      : 'bg-[#F4F6F9]';
+
   return (
     <div
-      className={`fixed inset-0 pointer-events-none z-0 transition-colors duration-300 ${
-        isLive ? 'bg-[#0f131c]' : 'bg-[#e8ecf4]'
-      }`}
+      className={`fixed inset-0 pointer-events-none z-0 transition-colors duration-200 ${bgClass}`}
     />
   );
 };

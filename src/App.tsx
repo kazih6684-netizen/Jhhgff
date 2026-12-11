@@ -89,9 +89,18 @@ export default function App() {
   };
 
   const isLive = state.mode === 'started';
+  const isEnded = state.mode === 'ended';
 
   return (
-    <div className={`relative min-h-screen w-full font-sans overflow-hidden select-none transition-colors duration-500 ${isLive ? 'bg-[#0f131c] text-white' : 'bg-[#e8ecf4] text-slate-900'}`}>
+    <div
+      className={`relative min-h-screen w-full font-sans overflow-hidden select-none transition-colors duration-200 ${
+        isLive
+          ? 'bg-[#090D16] text-slate-50'
+          : isEnded
+            ? 'bg-[#F4F7F5] text-slate-900'
+            : 'bg-[#F4F6F9] text-slate-900'
+      }`}
+    >
       {/* Interactive Canvas Background with Floating Light Orbs */}
       <DynamicBackground theme={state.theme} mode={state.mode} isPlayingAudio={isPlayingAudio} />
 

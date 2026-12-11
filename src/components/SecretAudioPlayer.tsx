@@ -198,35 +198,31 @@ export const SecretAudioPlayer: React.FC<Props> = ({ onPlayStateChange }) => {
             setIsModalOpen(true);
           }}
           title="Secret Voice Trigger (Double click or Right click for upload menu)"
-          className={`relative w-3 h-3 rounded-full transition-all duration-300 cursor-pointer flex items-center justify-center ${
-            isPlaying 
-              ? 'bg-cyan-400 shadow-[0_0_12px_#06b6d4]' 
-              : audioUrl 
-                ? 'bg-white/35 hover:bg-cyan-400 hover:scale-125' 
-                : 'bg-white/15 hover:bg-white/40 hover:scale-125'
+          className={`relative w-2.5 h-2.5 rounded-full transition-opacity duration-200 cursor-pointer flex items-center justify-center ${
+            isPlaying
+              ? 'bg-sky-500 opacity-80'
+              : audioUrl
+                ? 'bg-slate-400/30 hover:opacity-80'
+                : 'bg-slate-400/15 hover:opacity-50'
           }`}
-        >
-          {isPlaying && (
-            <span className="absolute inset-0 rounded-full bg-cyan-400 animate-ping opacity-75" />
-          )}
-        </button>
+        />
       </div>
 
       {/* SECRET VOICE UPLOAD & CONTROL MODAL */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-fadeIn">
-          <div className="relative w-full max-w-md bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-6 shadow-[0_0_40px_rgba(6,182,212,0.15)] text-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 animate-fadeIn">
+          <div className="relative w-full max-w-md bg-[#111827] border border-slate-800 rounded-2xl p-6 shadow-xl text-slate-100">
             {/* Close button */}
             <button
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors p-1"
+              className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors p-1 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400 border border-cyan-500/30">
-                <Sparkles className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-sky-400 border border-slate-700">
+                <Mic className="w-4 h-4" />
               </div>
               <div>
                 <h3 className="font-semibold text-lg text-white">গোপন ভয়েস আপলোড ও প্লেয়ার</h3>
@@ -235,16 +231,16 @@ export const SecretAudioPlayer: React.FC<Props> = ({ onPlayStateChange }) => {
             </div>
 
             {/* Current status */}
-            <div className="bg-black/40 border border-white/10 rounded-xl p-3.5 mb-5 flex items-center justify-between">
+            <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 mb-5 flex items-center justify-between">
               <div className="truncate pr-2">
                 <div className="text-[11px] uppercase tracking-wider text-slate-400 font-mono">বর্তমান অডিও ফাইল</div>
-                <div className="text-sm font-medium text-cyan-300 truncate mt-0.5">{fileName}</div>
+                <div className="text-sm font-medium text-sky-300 truncate mt-0.5">{fileName}</div>
               </div>
               {audioUrl && (
                 <button
                   onClick={handleDeleteAudio}
                   title="ফাইল ডিলিট করুন"
-                  className="p-2 text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors shrink-0"
+                  className="p-2 text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors shrink-0 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -261,7 +257,7 @@ export const SecretAudioPlayer: React.FC<Props> = ({ onPlayStateChange }) => {
               )}
 
               {/* Option 1: Upload MP3/Audio file */}
-              <label className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-xl font-medium cursor-pointer shadow-lg shadow-cyan-500/20 transition-all">
+              <label className="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl font-semibold cursor-pointer transition-colors">
                 <Upload className="w-4 h-4" />
                 <span>আপনার ভয়েস / অডিও ফাইল আপলোড করুন</span>
                 <input
@@ -277,7 +273,7 @@ export const SecretAudioPlayer: React.FC<Props> = ({ onPlayStateChange }) => {
                 {!isRecording ? (
                   <button
                     onClick={startRecording}
-                    className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-all"
+                    className="flex-1 py-2.5 px-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Mic className="w-4 h-4 text-rose-400" />
                     <span>সরাসরি ভয়েস রেকর্ড করুন</span>
@@ -285,7 +281,7 @@ export const SecretAudioPlayer: React.FC<Props> = ({ onPlayStateChange }) => {
                 ) : (
                   <button
                     onClick={stopRecording}
-                    className="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-sm font-medium flex items-center justify-center gap-2 animate-pulse"
+                    className="flex-1 py-2.5 px-4 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span className="w-2 h-2 rounded-full bg-white" />
                     <span>রেকর্ডিং বন্ধ করুন ({recordingTime}s)</span>
