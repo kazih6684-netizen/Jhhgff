@@ -12,7 +12,9 @@ import {
   Sun,
   Layers,
   Award,
+  Sparkles,
 } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import { playPleasantNotificationSound } from '../lib/soundGenerator';
 import { MeetingShowcaseStrip } from './MeetingShowcaseStrip';
 
@@ -50,73 +52,208 @@ const LiveClock = memo(({ className = '' }: { className?: string }) => {
 LiveClock.displayName = 'LiveClock';
 
 /**
- * GPU-Composited Animated Broadcast Spectrum & Flowing Harmonic Wave:
- * Uses strictly transform + opacity for 60fps smooth screen sharing with zero CPU lag.
+ * Executive Geometric Seminar Stage Graphic:
+ * Clean architectural horizon rail with sweeping light streaks, inward-flowing
+ * chevrons, diamond milestone nodes, and a slowly rotating geometric core emblem.
+ * Strictly GPU transform + opacity for 60fps smooth screen sharing.
  */
-const LiveBroadcastVisualizer = memo(({ isDeep }: { isDeep: boolean }) => {
-  const barHeights = [
-    16, 26, 20, 34, 24, 38, 22, 44, 30, 48, 26, 42, 34, 52, 28, 46, 36, 54,
-    36, 46, 28, 52, 34, 42, 26, 48, 30, 44, 22, 38, 24, 34, 20, 26, 16,
-  ];
+const SeminarStageGraphic = memo(
+  ({ isDeep, variant = 'live' }: { isDeep: boolean; variant?: 'live' | 'standby' }) => {
+    const isStandby = variant === 'standby';
 
-  return (
-    <div
-      className={`relative w-full h-16 sm:h-20 rounded-xl border overflow-hidden flex items-end justify-center px-3 sm:px-6 pb-2 ${
-        isDeep
-          ? 'bg-[#0A101E]/90 border-slate-800/90'
-          : 'bg-slate-50/90 border-slate-200'
-      }`}
-      aria-hidden="true"
-    >
-      {/* Flowing Seamless SVG Wave Ribbon (GPU translate3d) */}
-      <div className="absolute inset-0 overflow-hidden opacity-45 pointer-events-none">
-        <svg
-          className="w-[200%] h-full animate-gpu-wave-glide"
-          viewBox="0 0 1200 80"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,45 Q75,18 150,45 T300,45 T450,45 T600,45 T750,45 T900,45 T1050,45 T1200,45"
-            fill="none"
-            stroke={isDeep ? '#38bdf8' : '#2563eb'}
-            strokeWidth="1.5"
-          />
-          <path
-            d="M0,55 Q75,72 150,55 T300,55 T450,55 T600,55 T750,55 T900,55 T1050,55 T1200,55"
-            fill="none"
-            stroke={isDeep ? '#fbbf24' : '#10b981'}
-            strokeWidth="1.25"
-            opacity="0.75"
-          />
-        </svg>
+    const dotGridClass = isDeep
+      ? 'bg-[radial-gradient(rgba(148,163,184,0.22)_1px,transparent_1px)] [background-size:18px_18px]'
+      : 'bg-[radial-gradient(rgba(100,116,139,0.18)_1px,transparent_1px)] [background-size:18px_18px]';
+
+    const containerClass = isDeep
+      ? 'bg-[#090F1D]/90 border-slate-800/90'
+      : 'bg-slate-50/90 border-slate-200/90';
+
+    const railBg = isDeep ? 'bg-slate-800' : 'bg-slate-200';
+
+    const beamPrimary = isDeep
+      ? 'from-transparent via-sky-400 to-transparent'
+      : isStandby
+        ? 'from-transparent via-blue-600 to-transparent'
+        : 'from-transparent via-blue-600 to-transparent';
+
+    const beamSecondary = isDeep
+      ? 'from-transparent via-amber-300/90 to-transparent'
+      : isStandby
+        ? 'from-transparent via-emerald-500 to-transparent'
+        : 'from-transparent via-amber-500/80 to-transparent';
+
+    const chevronColor = isDeep
+      ? 'text-sky-400'
+      : isStandby
+        ? 'text-blue-600'
+        : 'text-blue-600';
+
+    const nodeBorder = isDeep
+      ? 'border-sky-400/75 bg-[#0C1426]'
+      : isStandby
+        ? 'border-blue-600/75 bg-white'
+        : 'border-blue-600/75 bg-white';
+
+    const nodeAccentBorder = isDeep
+      ? 'border-amber-300/80 bg-[#0C1426]'
+      : isStandby
+        ? 'border-emerald-500/80 bg-white'
+        : 'border-amber-500/80 bg-white';
+
+    const coreOuterRing = isDeep
+      ? 'border-sky-400/45'
+      : isStandby
+        ? 'border-blue-500/45'
+        : 'border-blue-600/45';
+
+    const coreHalo = isDeep
+      ? 'border-amber-300/60'
+      : isStandby
+        ? 'border-emerald-500/55'
+        : 'border-amber-500/60';
+
+    const coreDiamond = isDeep
+      ? 'bg-amber-300 border-amber-100/70'
+      : isStandby
+        ? 'bg-blue-600 border-emerald-200'
+        : 'bg-amber-500 border-amber-200';
+
+    const cornerBracket = isDeep ? 'border-sky-400/35' : 'border-blue-500/30';
+
+    return (
+      <div
+        className={`relative w-full h-16 sm:h-20 rounded-xl border overflow-hidden flex items-center justify-center px-5 sm:px-10 ${containerClass}`}
+        aria-hidden="true"
+      >
+        {/* Subtle Static Architectural Dot Grid */}
+        <div className={`absolute inset-0 opacity-60 pointer-events-none ${dotGridClass}`} />
+
+        {/* Subtle Corner Frame Brackets */}
+        <span className={`absolute top-2 left-2.5 w-2.5 h-2.5 border-t border-l ${cornerBracket}`} />
+        <span className={`absolute top-2 right-2.5 w-2.5 h-2.5 border-t border-r ${cornerBracket}`} />
+        <span className={`absolute bottom-2 left-2.5 w-2.5 h-2.5 border-b border-l ${cornerBracket}`} />
+        <span className={`absolute bottom-2 right-2.5 w-2.5 h-2.5 border-b border-r ${cornerBracket}`} />
+
+        {/* Horizontal Dual-Light Corridor */}
+        <div className="relative z-10 w-full max-w-4xl flex items-center justify-between gap-2 sm:gap-4">
+          {/* Left Rail + Inward Cascading Chevrons + Nodes */}
+          <div className="relative flex-1 flex items-center justify-end gap-3 sm:gap-5">
+            {/* Base hairline track */}
+            <div className={`absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1.5px] overflow-hidden rounded-full ${railBg}`}>
+              <div className={`w-1/2 h-full bg-gradient-to-r ${beamSecondary} animate-seminar-beam-rev`} />
+            </div>
+
+            {/* Far Left Diamond Node */}
+            <span
+              className={`relative z-10 w-2 h-2 rotate-45 border animate-seminar-node shrink-0 ${nodeBorder}`}
+              style={{ animationDelay: '0ms' }}
+            />
+
+            {/* Cascading Right-Pointing Chevrons */}
+            <div className={`relative z-10 flex items-center gap-0.5 sm:gap-1 ${chevronColor}`}>
+              {[0, 1, 2].map((idx) => (
+                <svg
+                  key={`l-${idx}`}
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-seminar-chevron-l"
+                  style={{ animationDelay: `${idx * 220}ms` }}
+                  viewBox="0 0 12 12"
+                  fill="none"
+                >
+                  <path
+                    d="M3.5 2L8 6L3.5 10"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ))}
+            </div>
+
+            {/* Inner Left Accent Diamond Node */}
+            <span
+              className={`relative z-10 w-2.5 h-2.5 rotate-45 border animate-seminar-node shrink-0 hidden sm:inline-block ${nodeAccentBorder}`}
+              style={{ animationDelay: '450ms' }}
+            />
+          </div>
+
+          {/* Center Architectural Geometric Emblem */}
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+            {/* Expanding Halo Ring */}
+            <span
+              className={`absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full border animate-seminar-halo ${coreHalo}`}
+            />
+            <span
+              className={`absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full border animate-seminar-halo ${coreOuterRing}`}
+              style={{ animationDelay: '1.4s' }}
+            />
+
+            {/* Slowly Rotating Outer Octagonal/Square Frame */}
+            <span
+              className={`absolute w-9 h-9 sm:w-10 sm:h-10 rounded-md border border-dashed animate-seminar-rotate ${coreOuterRing}`}
+            />
+
+            {/* Crisp Static Inner Rotated Frame */}
+            <span
+              className={`absolute w-6 h-6 sm:w-7 sm:h-7 rotate-45 border ${
+                isDeep ? 'border-sky-300/65 bg-[#0C1426]' : 'border-blue-600/50 bg-white'
+              }`}
+            />
+
+            {/* Glowing Focal Diamond Core */}
+            <span
+              className={`relative z-10 w-2.5 h-2.5 sm:w-3 sm:h-3 rotate-45 border ${coreDiamond} animate-gpu-pulse`}
+            />
+          </div>
+
+          {/* Right Rail + Inward Cascading Chevrons + Nodes */}
+          <div className="relative flex-1 flex items-center justify-start gap-3 sm:gap-5">
+            {/* Base hairline track */}
+            <div className={`absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1.5px] overflow-hidden rounded-full ${railBg}`}>
+              <div className={`w-1/2 h-full bg-gradient-to-r ${beamPrimary} animate-seminar-beam`} />
+            </div>
+
+            {/* Inner Right Accent Diamond Node */}
+            <span
+              className={`relative z-10 w-2.5 h-2.5 rotate-45 border animate-seminar-node shrink-0 hidden sm:inline-block ${nodeAccentBorder}`}
+              style={{ animationDelay: '650ms' }}
+            />
+
+            {/* Cascading Left-Pointing Chevrons */}
+            <div className={`relative z-10 flex items-center gap-0.5 sm:gap-1 ${chevronColor}`}>
+              {[2, 1, 0].map((idx) => (
+                <svg
+                  key={`r-${idx}`}
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5 animate-seminar-chevron-r"
+                  style={{ animationDelay: `${idx * 220}ms` }}
+                  viewBox="0 0 12 12"
+                  fill="none"
+                >
+                  <path
+                    d="M8.5 2L4 6L8.5 10"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ))}
+            </div>
+
+            {/* Far Right Diamond Node */}
+            <span
+              className={`relative z-10 w-2 h-2 rotate-45 border animate-seminar-node shrink-0 ${nodeBorder}`}
+              style={{ animationDelay: '900ms' }}
+            />
+          </div>
+        </div>
       </div>
+    );
+  }
+);
 
-      {/* Symmetric Animated GPU Spectrum Bars */}
-      <div className="relative z-10 flex items-end justify-between gap-1 sm:gap-1.5 w-full max-w-4xl h-12 sm:h-14">
-        {barHeights.map((h, i) => (
-          <span
-            key={i}
-            className={`flex-1 rounded-full animate-gpu-spectrum ${
-              isDeep
-                ? i % 3 === 0
-                  ? 'bg-gradient-to-t from-sky-600 via-cyan-400 to-amber-300'
-                  : 'bg-gradient-to-t from-blue-600 via-sky-400 to-emerald-300'
-                : i % 3 === 0
-                  ? 'bg-gradient-to-t from-blue-700 via-sky-500 to-emerald-500'
-                  : 'bg-gradient-to-t from-indigo-600 via-blue-500 to-sky-400'
-            }`}
-            style={{
-              height: `${h}px`,
-              animationDelay: `${((i * 95) % 1400)}ms`,
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-});
-
-LiveBroadcastVisualizer.displayName = 'LiveBroadcastVisualizer';
+SeminarStageGraphic.displayName = 'SeminarStageGraphic';
 
 /**
  * 4-Sided GPU-Composited Perimeter Light Frame:
@@ -249,6 +386,17 @@ export const MeetingScreen: React.FC<Props> = ({
     } else {
       document.exitFullscreen().catch(() => {});
     }
+  };
+
+  // Silent celebration fireworks/confetti burst (zero idle CPU cost, zero audio)
+  const triggerConfettiParty = () => {
+    confetti({
+      particleCount: 150,
+      spread: 90,
+      origin: { y: 0.6 },
+      colors: ['#2563eb', '#10b981', '#38bdf8', '#fbbf24', '#ffffff'],
+      disableForReducedMotion: true,
+    });
   };
 
   const switchSessionPart = (targetPart: SessionPart) => {
@@ -432,35 +580,21 @@ export const MeetingScreen: React.FC<Props> = ({
             {/* Center Focal Bengali Typography */}
             <div className="my-auto py-3 sm:py-4 text-center max-w-5xl mx-auto w-full">
               <h1
-                className={`text-3xl sm:text-4xl md:text-[2.95rem] lg:text-[3.5rem] xl:text-[3.85rem] font-bold bengali-heading leading-[1.28] mb-3.5 ${
+                className={`text-3xl sm:text-4xl md:text-[2.95rem] lg:text-[3.5rem] xl:text-[3.85rem] font-bold bengali-heading leading-[1.28] mb-4 ${
                   isDeep ? 'text-white' : 'text-slate-950'
                 }`}
               >
                 {isDefaultLiveHeadline ? (
                   <>
-                    আমাদের কাউন্সেলিং সেমিনার মিটিংয়ের{' '}
-                    <span
-                      className={`underline decoration-2 underline-offset-8 ${
-                        isDeep
-                          ? 'text-amber-300 decoration-amber-400/70'
-                          : 'text-emerald-700 decoration-emerald-600/60'
-                      }`}
-                    >
-                      দ্বিতীয় পর্ব শুরু হয়েছে।
+                    আমাদের কাউন্সেলিং সেমিনার{' '}
+                    <span className={isDeep ? 'text-amber-300' : 'text-amber-600'}>
+                      মিটিংয়ের দ্বিতীয় পর্ব শুরু হয়েছে।
                     </span>
                   </>
                 ) : (
                   headlineText
                 )}
               </h1>
-
-              <div
-                className={`w-40 sm:w-56 h-[2px] mx-auto rounded-full mb-3.5 ${
-                  isDeep
-                    ? 'bg-gradient-to-r from-transparent via-amber-300/80 to-transparent'
-                    : 'bg-gradient-to-r from-transparent via-emerald-600/80 to-transparent'
-                }`}
-              />
 
               <p
                 className={`text-sm sm:text-base md:text-xl font-medium bengali-body leading-[1.7] max-w-3xl mx-auto ${
@@ -472,9 +606,9 @@ export const MeetingScreen: React.FC<Props> = ({
               </p>
             </div>
 
-            {/* Animated Broadcast Spectrum & Flowing Wave Design (Replaces Text Columns) */}
+            {/* Animated Executive Geometric Focus & Light Corridor */}
             <div className="pt-2">
-              <LiveBroadcastVisualizer isDeep={isDeep} />
+              <SeminarStageGraphic isDeep={isDeep} variant="live" />
             </div>
           </div>
         </main>
@@ -580,9 +714,9 @@ export const MeetingScreen: React.FC<Props> = ({
               </p>
             </div>
 
-            {/* Gentle GPU-Composited Animated Standby Wave & Harmonic Spectrum */}
+            {/* Gentle GPU-Composited Geometric Standby Focus Corridor */}
             <div className="pt-1">
-              <LiveBroadcastVisualizer isDeep={false} />
+              <SeminarStageGraphic isDeep={false} variant="standby" />
             </div>
           </div>
 
@@ -808,6 +942,22 @@ export const MeetingScreen: React.FC<Props> = ({
           }`}
         >
           <CheckCircle2 className="w-4 h-4" />
+        </button>
+
+        {/* Celebration confetti / fireworks trigger (SILENT, NO AUDIO) */}
+        <button
+          onClick={() => {
+            revealTopControls();
+            triggerConfettiParty();
+          }}
+          title="সেলিব্রেশন কনফেটি (নিঃশব্দ)"
+          className={`p-1.5 bg-transparent border-0 outline-none cursor-pointer transition-colors ${
+            isDark
+              ? 'text-amber-300 hover:text-white'
+              : 'text-amber-500 hover:text-amber-600'
+          }`}
+        >
+          <Sparkles className="w-4 h-4" />
         </button>
       </div>
 

@@ -136,51 +136,123 @@
 }
 
 .animate-fadeIn {
-  animation: fadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-gpu-pulse {
-  will-change: transform, opacity;
-  animation: gpuSoftPulse 2.4s ease-in-out infinite;
+  animation: gpuSoftPulse 2.6s ease-in-out infinite;
 }
 
 .animate-gpu-sweep-rtl {
-  will-change: transform, opacity;
-  animation: gpuSweepRTL 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: gpuSweepRTL 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .animate-perimeter-top {
-  will-change: transform, opacity;
-  animation: perimeterTopRTL 6.4s linear infinite;
+  animation: perimeterTopRTL 7.2s linear infinite;
 }
 
 .animate-perimeter-left {
-  will-change: transform, opacity;
-  animation: perimeterLeftTTB 6.4s linear infinite;
+  animation: perimeterLeftTTB 7.2s linear infinite;
 }
 
 .animate-perimeter-bottom {
-  will-change: transform, opacity;
-  animation: perimeterBottomLTR 6.4s linear infinite;
+  animation: perimeterBottomLTR 7.2s linear infinite;
 }
 
 .animate-perimeter-right {
-  will-change: transform, opacity;
-  animation: perimeterRightBTT 6.4s linear infinite;
+  animation: perimeterRightBTT 7.2s linear infinite;
 }
 
-@keyframes gpuSpectrum {
+/* Executive Seminar Stage Graphic Animations (GPU transform + opacity only) */
+@keyframes seminarBeamSweep {
+  0% {
+    transform: translate3d(160%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-160%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes seminarBeamSweepRev {
+  0% {
+    transform: translate3d(-160%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(160%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes seminarChevronIn {
   0%, 100% {
-    transform: scaleY(0.24);
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@keyframes seminarChevronInRev {
+  0%, 100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-4px, 0, 0);
+  }
+}
+
+@keyframes seminarHaloExpand {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes seminarSlowRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes seminarNodePulse {
+  0%, 100% {
+    transform: rotate(45deg) scale(0.92);
     opacity: 0.55;
   }
   50% {
-    transform: scaleY(1);
+    transform: rotate(45deg) scale(1.16);
     opacity: 1;
   }
 }
 
-@keyframes gpuWaveGlide {
+/* Continuous seamless Right-to-Left showcase marquee (zero React re-renders) */
+@keyframes marqueeRTL {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -189,15 +261,41 @@
   }
 }
 
-.animate-gpu-spectrum {
-  transform-origin: center bottom;
-  will-change: transform, opacity;
-  animation: gpuSpectrum 1.6s ease-in-out infinite;
+.animate-seminar-beam {
+  animation: seminarBeamSweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.animate-gpu-wave-glide {
+.animate-seminar-beam-rev {
+  animation: seminarBeamSweepRev 5.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-seminar-chevron-l {
+  animation: seminarChevronIn 2.2s ease-in-out infinite;
+}
+
+.animate-seminar-chevron-r {
+  animation: seminarChevronInRev 2.2s ease-in-out infinite;
+}
+
+.animate-seminar-halo {
+  animation: seminarHaloExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-seminar-rotate {
+  animation: seminarSlowRotate 16s linear infinite;
+}
+
+.animate-seminar-node {
+  animation: seminarNodePulse 2.6s ease-in-out infinite;
+}
+
+.animate-marquee-rtl {
   will-change: transform;
-  animation: gpuWaveGlide 7s linear infinite;
+  animation: marqueeRTL 38s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -208,8 +306,14 @@
   .animate-perimeter-left,
   .animate-perimeter-bottom,
   .animate-perimeter-right,
-  .animate-gpu-spectrum,
-  .animate-gpu-wave-glide {
+  .animate-seminar-beam,
+  .animate-seminar-beam-rev,
+  .animate-seminar-chevron-l,
+  .animate-seminar-chevron-r,
+  .animate-seminar-halo,
+  .animate-seminar-rotate,
+  .animate-seminar-node,
+  .animate-marquee-rtl {
     animation: none;
   }
 }

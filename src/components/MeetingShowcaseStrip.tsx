@@ -1,4 +1,4 @@
-import React, { useState, useEffect, memo } from 'react';
+import React, { useState, memo } from 'react';
 import imgSeminarStage from '../assets/images/unity_seminar_stage_1796982295208.jpg';
 import imgAuditoriumKeynote from '../assets/images/unity_auditorium_keynote_1796982698720.jpg';
 import imgCounsellingDesk from '../assets/images/unity_counselling_desk_1796982295268.jpg';
@@ -120,56 +120,26 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
   },
 ];
 
-// Duplicate leading 4 items for seamless right-to-left loop
-const LOOP_CARDS = [...SHOWCASE_CARDS, ...SHOWCASE_CARDS.slice(0, 4)];
+// Duplicate full set once for seamless -50% CSS GPU marquee loop (zero React timers)
+const MARQUEE_CARDS = [...SHOWCASE_CARDS, ...SHOWCASE_CARDS];
 
 interface Props {
   isDark?: boolean;
 }
 
 export const MeetingShowcaseStrip: React.FC<Props> = memo(({ isDark = false }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(true);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  // Slide right-to-left by 1 photo every 1.8 seconds
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsTransitioning(true);
-      setActiveIndex((prev) => prev + 1);
-    }, 1800);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (activeIndex === SHOWCASE_CARDS.length) {
-      const timeout = setTimeout(() => {
-        setIsTransitioning(false);
-        setActiveIndex(0);
-      }, 650);
-      return () => clearTimeout(timeout);
-    }
-  }, [activeIndex]);
-
   return (
-    <div className="w-full overflow-hidden select-none [--card-step:50%] sm:[--card-step:33.3333%] lg:[--card-step:25%]">
-      <div
-        className="flex will-change-transform"
-        style={{
-          transform: `translate3d(calc(-1 * ${activeIndex} * var(--card-step)), 0, 0)`,
-          transition: isTransitioning
-            ? 'transform 620ms cubic-bezier(0.22, 1, 0.36, 1)'
-            : 'none',
-        }}
-      >
-        {LOOP_CARDS.map((card, idx) => {
+    <div className="w-full overflow-hidden select-none">
+      <div className="flex w-max animate-marquee-rtl">
+        {MARQUEE_CARDS.map((card, idx) => {
           const isFailed = Boolean(failedImages[card.id]);
 
           return (
             <div
               key={`${card.id}-${idx}`}
-              className="w-1/2 sm:w-1/3 lg:w-1/4 shrink-0 px-1.5 sm:px-2"
+              className="w-[260px] sm:w-[300px] md:w-[330px] lg:w-[360px] shrink-0 px-1.5 sm:px-2"
             >
               <div
                 className={`relative h-32 sm:h-36 md:h-40 lg:h-44 rounded-xl overflow-hidden border ${
@@ -183,11 +153,11 @@ export const MeetingShowcaseStrip: React.FC<Props> = memo(({ isDark = false }) =
                     src={card.image}
                     alt={`${card.brand} — ${card.titleEn}`}
                     referrerPolicy="no-referrer"
+                    decoding="async"
                     onError={() =>
                       setFailedImages((prev) => ({ ...prev, [card.id]: true }))
                     }
                     className="w-full h-full object-cover"
-                    loading="eager"
                   />
                 ) : (
                   <div className="w-full h-full bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 flex items-center justify-center">
